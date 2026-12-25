@@ -1,0 +1,2 @@
+{{- $d := .Inner | transform.Unmarshal -}}
+<figure class="lc hl-card not-prose" data-kind="{{ .Get 0 }}"><script type="application/json">{{ $d | jsonify | safeJS }}</script><p class="lc-title">{{ $d.title }}</p>{{ with $d.steps }}<ol>{{ range . }}<li>{{ .t }}</li>{{ end }}</ol>{{ end }}</figure>

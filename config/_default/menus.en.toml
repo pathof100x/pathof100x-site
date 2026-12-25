@@ -4,22 +4,45 @@ pageRef = "trading-recap"
 weight = 10
 
 [[main]]
+name = "Confluence Library"
+pageRef = "confluence-library"
+weight = 11
+
+[[main]]
 pre = "instagram"
-url = "http://Instagram.com/pathof100x"
-identifier = "h7nDCg4C6C"
-weight = 9_992
+url = "https://www.instagram.com/pathof100x"
+identifier = "social-instagram"
+weight = 9991
+
+[[main]]
+pre = "snapchat"
+url = "https://www.snapchat.com/add/pathof100x"
+identifier = "social-snapchat"
+weight = 9992
 
 [[main]]
 pre = "tiktok"
-url = "https://www.tiktok.com/@pathof100x?_r=1&_t=ZP-92Dp3hJviwR"
-identifier = "NvBOPv14si"
-weight = 9_993
+url = "https://www.tiktok.com/@pathof100x"
+identifier = "social-tiktok"
+weight = 9993
+
+[[main]]
+pre = "youtube"
+url = "https://www.youtube.com/@pathof100x?sub_confirmation=1"
+identifier = "social-youtube"
+weight = 9994
 
 [[main]]
 pre = "x-twitter"
-url = "http://X.com/pathof100x"
-identifier = "GyMZXUun54"
-weight = 9_991
+url = "https://x.com/pathof100x"
+identifier = "social-x-twitter"
+weight = 9995
+
+[[main]]
+pre = "facebook"
+url = "https://www.facebook.com/pathof100x"
+identifier = "social-facebook"
+weight = 9996
 
 [[footer]]
 none = "none"

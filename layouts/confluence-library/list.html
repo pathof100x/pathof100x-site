@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
+  <section class="prose dark:prose-invert max-w-prose mt-2">{{ .Content }}</section>
+  <div class="hl-grid">
+    {{ range .Pages.ByWeight }}
+      <a class="hl-item hl-tile hl-card" href="{{ .RelPermalink }}">{{ partial "home/highlight-cover.html" . }}<span class="hl-name">{{ .Title }}</span><span class="hl-sub">{{ .Description }}</span></a>
+    {{ end }}
+  </div>
+{{ end }}

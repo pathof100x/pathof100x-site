@@ -1,0 +1,1 @@
+{{ with resources.Get (printf "highlight-icons/%s.svg" .File.ContentBaseName) }}<span class="hl-ring">{{ .Content | safeHTML }}</span>{{ end }}

@@ -12,13 +12,22 @@ dateFormat = "January 2 2006"
 logo = "logo-mt.jpg"
 
 [[params.author.links]]
-x-twitter = "http://X.com/pathof100x"
+instagram = "https://www.instagram.com/pathof100x"
 
 [[params.author.links]]
-instagram = "http://Instagram.com/pathof100x"
+snapchat = "https://www.snapchat.com/add/pathof100x"
 
 [[params.author.links]]
-tiktok = "https://www.tiktok.com/@pathof100x?_r=1&_t=ZP-92Dp3hJviwR"
+tiktok = "https://www.tiktok.com/@pathof100x"
+
+[[params.author.links]]
+youtube = "https://www.youtube.com/@pathof100x?sub_confirmation=1"
+
+[[params.author.links]]
+x-twitter = "https://x.com/pathof100x"
+
+[[params.author.links]]
+facebook = "https://www.facebook.com/pathof100x"
 
 ["params.author"]
 image = "avatar.jpg"

@@ -1,0 +1,37 @@
+{{ define "main" }}
+  <a class="hl-back" href="{{ .Parent.RelPermalink }}">&larr; All topics</a>
+  <header class="hl-head">
+    {{ partial "home/highlight-cover.html" . }}
+    <div>
+      <h1 class="text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
+      <p class="hl-sub">{{ .Description }}</p>
+    </div>
+  </header>
+  <div class="hl-terms">
+    {{ range slice }}
+      <a class="hl-term hl-card hl-tile-link" href="{{ .RelPermalink }}"><div>
+        <h2>{{ .Title }}{{ with .Params.short }} <span class="hl-short">{{ . }}</span>{{ end }}</h2>
+        <p class="hl-q">{{ .Params.question }}</p>
+        <p>{{ .Description }}</p>
+        <p class="hl-go">Open the interactive lesson &rarr;</p>
+      </div></a>
+    {{ end }}
+    {{ range .Params.terms }}
+      <section class="hl-term hl-card" id="{{ .name | urlize }}">
+        <div>
+          <h2>{{ .name }}{{ with .short }} <span class="hl-short">{{ . }}</span>{{ end }}</h2>
+          <p class="hl-q">{{ .question }}</p>
+          <p>{{ .text }}</p>
+        </div>
+      </section>
+    {{ end }}
+    {{ with .Params.quiz }}
+      <section class="hl-term hl-card"><div><h2>Quick quiz</h2><p>{{ .question }}</p><details><summary>Show answer</summary><p>{{ .answer }}</p></details></div></section>
+    {{ end }}
+  </div>
+  {{ $p := .Parent.Pages.ByWeight }}
+  <nav class="hl-nav" aria-label="More topics">
+    <span>{{ with $p.Next . }}<a href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>{{ end }}</span>
+    <span>{{ with $p.Prev . }}<a href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a>{{ end }}</span>
+  </nav>
+{{ end }}
