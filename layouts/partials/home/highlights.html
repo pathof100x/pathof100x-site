@@ -1,7 +1,7 @@
 {{/* Home row. Up to 6 topics show; with more, the first 5 plus a "View all" circle.
-     Reversed so the order matches Instagram (Time first). */}}
+     Same order as the Confluence Library page (Liquidity first). */}}
 {{ with site.GetPage "/confluence-library" }}
-  {{ $pages := .Pages.ByWeight.Reverse }}
+  {{ $pages := .Pages.ByWeight }}
   {{ $n := len $pages }}
   <nav class="hl-row" aria-label="Study topics">
     {{ range first (cond (gt $n 6) 5 6) $pages }}
