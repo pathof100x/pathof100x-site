@@ -19,6 +19,9 @@
       {{ $bgSrc = (. | fingerprint "md5").RelPermalink }}
     {{ end }}
     <div class="fixed inset-x-0 top-0 -z-10 h-screen w-full pointer-events-none">
+      {{/* Still picture of the video's first frame. The video only shows once it is really playing,
+           so a phone that blocks it (iPhone Low Power Mode) never shows a play button. */}}
+      {{ with resources.Get "bg-still.jpg" }}<img id="background-still" class="nozoom" src="{{ (. | fingerprint "md5").RelPermalink }}" alt="">{{ end }}
       <video
         id="background-video"
         class="h-full w-full object-cover"
@@ -29,6 +32,14 @@
         role="presentation">
         <source src="{{ $bgSrc }}" type="video/mp4">
       </video>
+      <script>
+        (function () {
+          var v = document.getElementById("background-video"), box = v.parentNode;
+          var show = function () { box.classList.toggle("bg-playing", !v.paused && v.currentTime > 0); };
+          ["playing", "timeupdate", "pause", "emptied"].forEach(function (e) { v.addEventListener(e, show); });
+          show();
+        })();
+      </script>
     </div>
     <div id="the-top" class="absolute flex self-center">
       <a
