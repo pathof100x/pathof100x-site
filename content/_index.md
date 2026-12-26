@@ -4,7 +4,7 @@ title: "Martin Trades"
 
 I day trade Nasdaq futures, and this is where I teach what I use, broken down simply.
 
-The **Confluence Library** has 30 interactive lessons, from liquidity sweeps to killzones. Step through the charts, move the candles yourself, then take the quiz. It's all free.
+The **Confluence Library** has 38 interactive lessons, from liquidity sweeps to trading psychology. Step through the charts, move the candles yourself, then take the quiz. It's all free.
 
 {{< home-buttons >}}
 

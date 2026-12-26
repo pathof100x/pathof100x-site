@@ -1,12 +1,9 @@
-{{/* Home row. Up to 6 topics show; with more, the first 5 plus a "View all" circle.
-     Same order as the Confluence Library page (Liquidity first). */}}
+{{/* Home row: every topic, in the same order as the Confluence Library page (Liquidity first).
+     One line on wider screens, two centered rows on phones. */}}
 {{ with site.GetPage "/confluence-library" }}
-  {{ $pages := .Pages.ByWeight }}
-  {{ $n := len $pages }}
   <nav class="hl-row" aria-label="Study topics">
-    {{ range first (cond (gt $n 6) 5 6) $pages }}
+    {{ range .Pages.ByWeight }}
       <a class="hl-item" href="{{ .RelPermalink }}">{{ partial "home/highlight-cover.html" . }}<span class="hl-name">{{ .Title }}</span></a>
     {{ end }}
-    {{ if gt $n 6 }}<a class="hl-item" href="{{ .RelPermalink }}"><span class="hl-ring"><span class="hl-count">{{ $n }}</span></span><span class="hl-name">View all</span></a>{{ end }}
   </nav>
 {{ end }}
