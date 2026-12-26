@@ -106,3 +106,7 @@ showTableOfContents = true
 groupByYear = false
 cardView = false
 cardViewScreenWidth = false
+
+# Email signup (Kit form "Website signup")
+[newsletter]
+action = "https://app.kit.com/forms/10384044/subscriptions"

@@ -1,0 +1,28 @@
+{{/* Email signup. params.newsletter.action is the Kit form address (set in params.toml).
+     Works without JavaScript too: the form then opens Kit's own page. */}}
+{{ with site.Params.newsletter.action }}
+<section class="news hl-card" aria-labelledby="news-h">
+  <h2 id="news-h">Know when I post</h2>
+  <p>Get an email when I post a new trade recap. It's free, and you can unsubscribe anytime.</p>
+  <form action="{{ . }}" method="post" target="_blank">
+    <label for="news-e">Email address</label>
+    <div class="news-row"><input id="news-e" type="email" name="email_address" autocomplete="email" required><button type="submit">Email me</button></div>
+    <p class="news-msg" role="status"></p>
+  </form>
+  <script>
+    document.querySelector(".news form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target, b = f.querySelector("button"), m = f.querySelector(".news-msg");
+      b.disabled = true; m.textContent = "Signing you up...";
+      try {
+        const r = await fetch(f.action, { method: "POST", headers: { accept: "application/json" }, body: new FormData(f) });
+        const d = await r.json();
+        if (d.status === "success") { f.reset(); m.textContent = "Almost done. Check your email and click the button to confirm."; }
+        else if (d.status === "quarantined" && d.url) { location.href = d.url; return; }
+        else m.textContent = "That didn't work. Check the address and try again.";
+      } catch { m.textContent = "That didn't go through. Check your connection and try again."; }
+      b.disabled = false;
+    });
+  </script>
+</section>
+{{ end }}
