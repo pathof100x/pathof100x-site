@@ -1,0 +1,6 @@
+{{- $d := site.Data.how_i_trade -}}
+{{- $links := dict -}}
+{{- range slice $d.bull $d.bear -}}{{- range .steps -}}{{- with .learn -}}{{- $k := . -}}
+  {{- with site.GetPage (printf "/confluence-library/%s" $k) -}}{{- $links = merge $links (dict $k (slice .RelPermalink .Title)) -}}{{- else -}}{{- errorf "Lesson not found: %s" $k -}}{{- end -}}
+{{- end -}}{{- end -}}{{- end -}}
+<section id="model" class="lc hl-card md not-prose" aria-label="Guided trade"><script type="application/json">{{ merge $d (dict "links" $links) | jsonify | safeJS }}</script><noscript>Turn on JavaScript to use the guided chart.</noscript></section>

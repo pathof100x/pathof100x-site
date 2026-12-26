@@ -1,0 +1,14 @@
+{{ define "main" }}
+  <article class="walk">
+    <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
+    <p class="hl-lead">{{ .Description }}</p>
+    {{ .Content }}
+    <p class="hl-sub">These are practice charts made for this lesson, not real trades. Nothing here is financial advice.</p>
+    <h2>My model, in order</h2>
+    <ol class="walk-steps hl-card">
+      {{ range $i, $s := .Params.model }}{{ with site.GetPage $s.lesson }}<li><a href="{{ .RelPermalink }}"><span class="walk-n">{{ add $i 1 }}</span><span class="walk-what">{{ $s.step }}<small>{{ $s.why }}</small></span><span class="walk-go">Lesson: {{ .Title }}</span></a></li>{{ else }}{{ errorf "Lesson not found: %s" $s.lesson }}{{ end }}{{ end }}
+    </ol>
+  </article>
+  {{ $js := resources.Get "js/model.js" | resources.Minify | resources.Fingerprint "sha512" }}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end }}

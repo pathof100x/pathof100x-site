@@ -9,6 +9,11 @@ pageRef = "confluence-library"
 weight = 11
 
 [[main]]
+name = "How I Trade"
+pageRef = "how-i-take-a-trade"
+weight = 12
+
+[[main]]
 pre = "instagram"
 url = "https://www.instagram.com/pathof100x"
 identifier = "social-instagram"
