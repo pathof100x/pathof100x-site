@@ -1,0 +1,17 @@
+{{/* Live trading-day globe. Map dots come from Natural Earth (public domain). */}}
+<section class="world not-prose" id="world" aria-labelledby="world-h">
+  <div class="world-body">
+    <canvas class="world-globe" role="img" aria-label="Globe showing Tokyo, London and New York. Drag to turn it."></canvas>
+    <div class="world-side">
+      <h2 id="world-h">The trading day, live</h2>
+      <p class="world-clock"></p>
+      <p class="world-status" aria-live="polite"></p>
+      <div class="world-list"></div>
+      <p class="world-note" aria-live="polite"></p>
+      <a class="world-link" href="{{ relref . "/confluence-library/time/killzones" }}">Learn the session times</a>
+    </div>
+  </div>
+  <script type="application/json" id="world-dots">{{ site.Data.world_dots | jsonify | safeJS }}</script>
+  {{ $js := resources.Get "js/world.js" | resources.Minify | resources.Fingerprint "sha512" }}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+</section>

@@ -8,6 +8,10 @@
     <ol class="walk-steps hl-card">
       {{ range $i, $s := .Params.model }}{{ with site.GetPage $s.lesson }}<li><a href="{{ .RelPermalink }}"><span class="walk-n">{{ add $i 1 }}</span><span class="walk-what">{{ $s.step }}<small>{{ $s.why }}</small></span><span class="walk-go">Lesson: {{ .Title }}</span></a></li>{{ else }}{{ errorf "Lesson not found: %s" $s.lesson }}{{ end }}{{ end }}
     </ol>
+    <h2 id="test">Now test yourself</h2>
+    <p class="hl-lead">Five charts, frozen right before the move. Long, short or wait? You score on the decision, not on where price goes.</p>
+    {{ partial "game.html" . }}
+    <p class="mt-4"><a class="md-learn" href="{{ relref . "/test-yourself" }}#spot-it">Play the other games</a></p>
   </article>
   {{ $js := resources.Get "js/model.js" | resources.Minify | resources.Fingerprint "sha512" }}
   <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

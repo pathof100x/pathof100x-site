@@ -1,0 +1,20 @@
+{{ define "main" }}
+<article class="walk play">
+  <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
+  <p class="hl-lead">{{ .Description }}</p>
+  <div class="play-pick not-prose" role="group" aria-label="Choose a game">
+    <button type="button" data-game="what-happens-next"><b>What happens next?</b><span>Long, short or wait</span></button>
+    <button type="button" data-game="spot-it"><b>Spot it</b><span>60 seconds on the clock</span></button>
+    <button type="button" data-game="size-it-right"><b>Size it right</b><span>How many contracts?</span></button>
+  </div>
+  <section data-panel="what-happens-next" aria-label="What happens next?">{{ partial "game.html" . }}</section>
+  <section data-panel="spot-it" aria-label="Spot it" hidden>
+    {{ $links := dict }}{{ range site.Data.spot }}{{ range .q }}{{ $l := .lesson }}{{ with site.GetPage (print "/confluence-library/" $l) }}{{ $links = merge $links (dict (path.Base .RelPermalink) (dict "u" .RelPermalink "t" .Title)) }}{{ else }}{{ errorf "Lesson not found: %s" $l }}{{ end }}{{ end }}{{ end }}
+    <div class="lc gm hl-card not-prose" id="spot"><script type="application/json">{{ dict "r" site.Data.spot "l" $links | jsonify | safeJS }}</script></div>
+  </section>
+  <section data-panel="size-it-right" aria-label="Size it right" hidden><div class="lc gm hl-card not-prose" id="size"></div>
+    <p class="mt-4 text-sm text-neutral-600 dark:text-neutral-300">Practice numbers only, before fees. This is not financial advice.</p></section>
+  {{ range slice "js/spot.js" "js/size.js" "js/play.js" }}{{ $js := resources.Get . | resources.Minify | resources.Fingerprint "sha512" }}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>{{ end }}
+</article>
+{{ end }}

@@ -1,0 +1,6 @@
+{{/* The "What happens next?" game. Used on Test yourself and at the bottom of How I take a trade. */}}
+{{ $links := dict }}{{ range site.Data.game }}{{ with site.GetPage (print "/confluence-library/" .lesson) }}{{ $links = merge $links (dict (path.Base .RelPermalink) (dict "u" .RelPermalink "t" .Title)) }}{{ end }}{{ end }}
+<section class="lc gm hl-card not-prose" id="game" data-share="{{ relref . "/test-yourself" }}#what-happens-next" aria-label="What happens next, chart game"><script type="application/json">{{ dict "r" site.Data.game "l" $links | jsonify | safeJS }}</script></section>
+<p class="mt-4 text-sm text-neutral-600 dark:text-neutral-300">These are practice charts made for this game, not real trades. Nothing here is financial advice.</p>
+{{ $js := resources.Get "js/game.js" | resources.Minify | resources.Fingerprint "sha512" }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

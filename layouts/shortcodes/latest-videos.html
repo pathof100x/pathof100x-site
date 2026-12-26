@@ -1,0 +1,30 @@
+{{/* Newest Shorts. data/videos.json is the starting list; /api/videos (a small Cloudflare Worker that reads
+     the channel's official YouTube feed) replaces it with the newest ones. Videos load only when tapped. */}}
+<section class="vids not-prose" id="videos" aria-labelledby="vids-h">
+  <div class="vids-head"><h2 id="vids-h">Latest videos</h2><a href="https://www.youtube.com/@pathof100x?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+  <div class="vids-row">
+    {{ range first 4 site.Data.videos }}
+    <div class="vid"><button type="button" data-id="{{ .id }}" aria-label="Play: {{ .title }}"><img src="https://i.ytimg.com/vi/{{ .id }}/oar2.jpg" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button><p>{{ .title }}</p></div>
+    {{ end }}
+  </div>
+  <script>
+    (function () {
+      var row = document.querySelector(".vids-row"), playing = null;
+      function stop() { if (playing) { playing.frame.remove(); playing.btn.hidden = false; playing = null; } }
+      row.addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return; stop();
+        var f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&playsinline=1&rel=0";
+        f.title = b.getAttribute("aria-label").replace("Play: ", ""); f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
+        b.hidden = true; b.before(f); playing = { frame: f, btn: b };
+      });
+      new IntersectionObserver(function (x, o) {
+        if (!x[0].isIntersecting) return; o.disconnect();
+        fetch("/api/videos").then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+          list = list.filter(function (v) { return /^[\w-]{11}$/.test(v.id) && v.title; }); if (list.length < 4 || playing) return;
+          row.querySelectorAll(".vid").forEach(function (c, i) { var b = c.querySelector("button"), v = list[i]; if (b.dataset.id === v.id) return; b.dataset.id = v.id; b.setAttribute("aria-label", "Play: " + v.title); c.querySelector("img").src = "https://i.ytimg.com/vi/" + v.id + "/oar2.jpg"; c.querySelector("p").textContent = v.title; });
+        }).catch(function () {});
+      }, { rootMargin: "600px" }).observe(row);
+    })();
+  </script>
+</section>

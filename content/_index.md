@@ -8,6 +8,12 @@ The **Confluence Library** has 30 interactive lessons, from liquidity sweeps to 
 
 {{< home-buttons >}}
 
+{{< world >}}
+
+{{< news-calendar >}}
+
+{{< latest-videos >}}
+
 Want to see it on real trades? My recaps show my setups, my wins, my losses and my mistakes. No pretending every trade is a winner. No shortcuts.
 
 One trade. One lesson. One step closer to 100X.
