@@ -133,6 +133,12 @@ img.h-36.w-36.rounded-full {
   pointer-events: none !important; /* Allow clicks to pass through */
 }
 
+/* iPhones in Low Power Mode pause the background and draw a play button on it: hide that button */
+#background-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
 /* Dark mode video opacity adjustment */
 .dark #background-video {
   opacity: 1 !important; /* Full opacity: pure black video + crisp stars, no blue tint */
