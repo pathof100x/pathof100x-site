@@ -1,0 +1,42 @@
+{{/* The "Day Trading from Zero" YouTube series. data/episodes.json is the starting list; /api/episodes (the same
+     Cloudflare Worker as /api/videos) replaces it with every public episode. The video loads only when tapped. */}}
+{{ $first := index site.Data.episodes 0 }}
+<section class="eps not-prose" id="from-zero" aria-labelledby="eps-h">
+  <div class="vids-head"><h2 id="eps-h">Day Trading from Zero</h2><a href="https://www.youtube.com/playlist?list=PLboeODqslUE8" target="_blank" rel="noopener" aria-label="Day Trading from Zero on YouTube">YouTube</a></div>
+  <p class="eps-sub">My free video series for beginners. Start with Episode 1 and take them in order.</p>
+  <div class="eps-main"><button type="button" data-id="{{ $first.id }}" aria-label="Play Episode {{ $first.n }}: {{ $first.title }}"><img src="https://i.ytimg.com/vi/{{ $first.id }}/maxresdefault.jpg" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button></div>
+  <p class="eps-now" aria-live="polite"><b>Episode {{ $first.n }}</b><span>{{ $first.title }}</span></p>
+  <div class="eps-list" hidden></div>
+  <script type="application/json" class="eps-data">{{ site.Data.episodes | jsonify | safeJS }}</script>
+  <script>
+    (function () {
+      var root = document.getElementById("from-zero"), main = root.querySelector(".eps-main"), cover = main.querySelector("button"), now = root.querySelector(".eps-now"), list = root.querySelector(".eps-list"), eps = [], cur = 0;
+      function thumb(img, id, big) { img.onerror = function () { img.onerror = null; img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; }; img.src = "https://i.ytimg.com/vi/" + id + (big ? "/maxresdefault.jpg" : "/mqdefault.jpg"); }
+      function pick(i, play) {
+        var e = eps[i], old = main.querySelector("iframe"); cur = i; if (old) old.remove(); cover.hidden = false;
+        if (cover.dataset.id !== e.id) { cover.dataset.id = e.id; thumb(cover.querySelector("img"), e.id, true); }
+        cover.setAttribute("aria-label", "Play Episode " + e.n + ": " + e.title); now.querySelector("b").textContent = "Episode " + e.n; now.querySelector("span").textContent = e.title;
+        list.querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-pressed", k === i); });
+        if (!play) return;
+        var f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + e.id + "?autoplay=1&playsinline=1&rel=0"; f.title = e.title;
+        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin"; cover.hidden = true; main.append(f);
+      }
+      function show(x) {
+        var id = eps[cur] && eps[cur].id; eps = x;
+        list.hidden = eps.length < 2;
+        list.replaceChildren.apply(list, eps.map(function (e, i) {
+          var b = document.createElement("button"), img = new Image(), k = document.createElement("b"), t = document.createElement("span"); b.type = "button"; img.alt = ""; img.loading = "lazy"; thumb(img, e.id);
+          k.textContent = "Episode " + e.n; if (i === eps.length - 1 && Date.now() - Date.parse(e.date) < 3 * 864e5) { var w = document.createElement("i"); w.textContent = "New"; k.append(w); }
+          t.textContent = e.title; b.append(img, k, t); b.addEventListener("click", function () { pick(i, true); main.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }); return b;
+        }));
+        cur = Math.max(0, eps.findIndex(function (e) { return e.id === id; }));
+        list.querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-pressed", k === cur); });
+      }
+      cover.addEventListener("click", function () { pick(cur, true); });
+      show(JSON.parse(root.querySelector(".eps-data").textContent));
+      fetch("/api/episodes").then(function (r) { return r.ok ? r.json() : []; }).then(function (x) {
+        x = x.filter(function (e) { return /^[\w-]{11}$/.test(e.id) && e.title && e.n > 0; }); if (x.length >= eps.length && !main.querySelector("iframe")) show(x);
+      }).catch(function () {});
+    })();
+  </script>
+</section>

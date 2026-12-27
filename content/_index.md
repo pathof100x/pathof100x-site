@@ -8,6 +8,8 @@ The **Confluence Library** has 38 interactive lessons, from liquidity sweeps to 
 
 {{< home-buttons >}}
 
+{{< episodes >}}
+
 {{< world >}}
 
 {{< news-calendar >}}
