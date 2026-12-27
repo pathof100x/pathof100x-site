@@ -1,6 +1,12 @@
 {{ define "main" }}
   <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
   <section class="prose dark:prose-invert max-w-prose mt-2">{{ .Content }}</section>
+  {{ with index site.Data.episodes 0 }}
+  <a class="eps-card not-prose" href="{{ relref $ "/" }}#from-zero">
+    <img src="https://i.ytimg.com/vi/{{ .id }}/mqdefault.jpg" alt="" width="320" height="180">
+    <span><b>New to trading? Watch the series first</b><span>Day Trading from Zero is my free YouTube series for beginners. Start with Episode 1.</span><i>Watch the series</i></span>
+  </a>
+  {{ end }}
   <div class="hl-grid">
     {{ range .Pages.ByWeight }}
       <a class="hl-item hl-tile hl-card" href="{{ .RelPermalink }}">{{ partial "home/highlight-cover.html" . }}<span class="hl-name">{{ .Title }}</span><span class="hl-sub">{{ .Description }}</span></a>
