@@ -12,6 +12,12 @@
       "runtimeExecutable": "C:\\Users\\marti\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Hugo.Hugo.Extended_Microsoft.Winget.Source_8wekyb3d8bbwe\\hugo.exe",
       "runtimeArgs": ["server", "--port", "1314", "--buildDrafts"],
       "port": 1314
+    },
+    {
+      "name": "hugo-template4",
+      "runtimeExecutable": "C:\\Users\\marti\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Hugo.Hugo.Extended_Microsoft.Winget.Source_8wekyb3d8bbwe\\hugo.exe",
+      "runtimeArgs": ["server", "-e", "template4", "--port", "1317"],
+      "port": 1317
     }
   ]
 }

@@ -1,0 +1,8 @@
+{{ range slice "css/template4.css" "css/matrix.css" }}{{ $css := resources.Get . | resources.Fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{ end }}
+{{- /* The opening plays once per visit, only on the home page, and never when someone asked for less motion */ -}}
+{{ if .IsHome }}<script>try{if(!sessionStorage.mxSeen&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.mxSeen=1;document.documentElement.classList.add("mx-boot");setTimeout(function(){document.documentElement.classList.remove("mx-boot")},7000)}}catch(e){}</script>{{ end }}
+{{ $js := resources.Get "js/matrix.js" | resources.Minify | resources.Fingerprint }}<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- /* Mark the menu item of the page or section you are in */ -}}
+{{- if not .IsHome }}{{ $here := .RelPermalink }}{{ if .Section }}{{ $here = .FirstSection.RelPermalink }}{{ if .FirstSection.IsHome }}{{ $here = .RelPermalink }}{{ end }}{{ end }}
+<style>.main-menu nav a[href="{{ $here | safeCSS }}"]::after { transform: none; opacity: 1; }</style>{{ end -}}
