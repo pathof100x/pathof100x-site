@@ -72,3 +72,15 @@ main > section.space-y-10 > article:hover .thumbnail::after { animation: mx-scan
 .dark .home-cta a:not(.cta-main):hover { background: rgba(124,58,237,.35); box-shadow: 0 0 24px -4px rgba(139,92,246,.8); }
 
 @media (prefers-reduced-motion: reduce) { .mx-photo svg, main h1::after, main > section.space-y-10 > article:hover .thumbnail::after, .mx-in body > * { animation: none !important; } }
+
+/* ---------- Search and form fields: purple, never the default blue ---------- */
+:is(input, textarea, select):focus { border-color: var(--accent) !important; --tw-ring-color: var(--accent) !important; box-shadow: 0 0 0 1px var(--accent) !important; }
+#search-modal { border-radius: 2px; border-color: var(--accent) !important; box-shadow: 0 0 40px -6px rgba(124,58,237,.75); }
+.dark #search-modal { background: #08070d; }
+#search-query, #search-query:focus { border: 0 !important; box-shadow: none !important; font-family: var(--mono); caret-color: var(--accent); }
+#search-modal header svg { color: var(--accent); }
+#search-modal section { scrollbar-color: var(--accent) transparent; scrollbar-width: thin; }
+.dark #search-results a { background: rgba(155,123,255,.09); }
+#search-results a { border: 1px solid transparent; border-radius: 2px; }
+#search-results a:is(:hover, :focus) { border-color: var(--accent); background: rgba(124,58,237,.28); }
+html:not(.dark) #search-results a:is(:hover, :focus), html:not(.dark) #search-results a:is(:hover, :focus) * { color: #2e1065 !important; }
