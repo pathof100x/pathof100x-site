@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ site.Params.isoCode | default "en" }}" dir="ltr" class="dark scroll-smooth" data-default-appearance="dark" data-auto-appearance="false">
+  {{- partial "head.html" . -}}
+  {{- partialCached "init.html" . -}}
+  {{/* Which 3D world sits behind the title, and which page styles apply. */}}
+  {{ $kind := "plain" }}{{ $scene := "canyon" }}
+  {{ if eq .Section "trading-recap" }}{{ $kind = cond .IsPage "recap" "trades" }}{{ $scene = "high" }}
+  {{ else if eq .Section "confluence-library" }}{{ $scene = "float" }}{{ $kind = cond .IsPage "lesson" (cond (eq .Layout "topic") "topic" "library") }}{{ if and (ne $kind "lesson") (ne .RelPermalink "/confluence-library/") }}{{ $kind = "topic" }}{{ end }}
+  {{ else if eq .Layout "play" }}{{ $kind = "play" }}{{ $scene = "storm" }}
+  {{ else if eq .Layout "walkthrough" }}{{ $kind = "walkthrough" }}{{ end }}
+  <body class="t2 text-lg{{ if not .IsHome }} t2-in t2-{{ $kind }}{{ if gt (len .Title) 22 }} t2-long{{ end }}{{ end }}">
+    <a class="t2-skip" href="#main-content">{{ i18n "nav.skip_to_main" }}</a>
+    <div id="the-top"></div>
+    {{ partial "header/basic.html" . }}
+    {{ if not .IsHome }}<div class="t2-world" aria-hidden="true"><canvas class="t2-city" data-scene="{{ $scene }}"></canvas></div>{{ end }}
+    <main id="main-content" class="{{ if .IsHome }}t2-home{{ else }}t2-wrap t2-page{{ end }}">
+      {{ block "main" . }}{{ end }}
+      {{- partial "scroll-to-top.html" . -}}
+    </main>
+    <div class="t2-foot"><div class="t2-wrap">{{- partial "footer.html" . -}}</div></div>
+    {{- partial "search.html" . -}}
+    {{ if in (slice "lesson" "recap") $kind }}<div class="t2-meter" aria-hidden="true"><i></i></div>{{ end }}
+    {{ $js := resources.Get "js/city.js" | resources.Minify | resources.Fingerprint "sha512" }}
+    <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+  </body>
+</html>

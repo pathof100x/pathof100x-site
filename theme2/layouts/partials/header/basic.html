@@ -1,0 +1,14 @@
+{{ $page := . }}
+<header class="t2-top"><div class="t2-wrap">
+  <a class="t2-brand" href="{{ "" | relLangURL }}">{{ with resources.Get "logo-mt-purple.png" }}<img class="nozoom" src="{{ (.Resize "156x q95 Lanczos").RelPermalink }}" width="52" height="52" alt="">{{ end }}<span>{{ site.Title }}</span></a>
+  <nav class="t2-menu" aria-label="Main">
+    {{ range site.Menus.main }}{{ if .Name }}<a href="{{ .URL }}"{{ if or ($page.IsMenuCurrent "main" .) (hasPrefix $page.RelPermalink .URL) }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}{{ end }}
+  </nav>
+  <button id="search-button" class="t2-icon" aria-label="Search">{{ partial "icon.html" "search" }}</button>
+  <button id="search-button-mobile" hidden aria-hidden="true" tabindex="-1"></button>
+  <button id="menu-button" class="t2-icon t2-burger" aria-label="Open the menu">{{ partial "icon.html" "bars" }}</button>
+</div></header>
+<div id="menu-wrapper" class="t2-sheet">
+  <button id="menu-close-button" class="t2-icon" aria-label="Close the menu">{{ partial "icon.html" "xmark" }}</button>
+  <nav aria-label="Menu">{{ range site.Menus.main }}{{ if .Name }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}{{ end }}</nav>
+</div>

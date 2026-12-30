@@ -1,0 +1,30 @@
+/* Library topics: every topic is a candle in a rising market with its moon on top. Martin picked this look. */
+.t2-library .hl-grid { position: relative; width: 100vw; margin: 34px calc(50% - 50vw) 0; } .t2-library main { padding-bottom: 60px; }
+.t2-library .hl-tile, .t2-library .hl-tile:hover { --accent: #1a0b3b; position: relative; display: flex; flex-direction: column; align-items: center; padding: 0; border: 0; border-radius: 0; background: none !important; text-align: center; grid-column: auto !important; }
+.t2-library .hl-ring { position: relative; flex: none; width: var(--m); height: var(--m); padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle at 20% 24%, #7d45ea 0 8%, #0000 8.6%), radial-gradient(circle at 82% 30%, #6a2fe0 0 10%, #0000 10.6%), radial-gradient(circle at 74% 82%, #5a22cc 0 7%, #0000 7.6%), radial-gradient(circle at 17% 70%, #6a2fe0 0 6%, #0000 6.6%), radial-gradient(circle at 32% 26%, #d9c2ff, #9a66ff 42%, #5b22d6); box-shadow: 0 0 calc(var(--m) * .4) #9a66ff99; transition: transform .5s cubic-bezier(.2, 1.6, .4, 1); animation: t2rise 5s ease-in-out infinite alternate; }
+.t2-library .hl-icon { width: 78%; height: 78%; border: 0; } .t2-library .hl-tile:nth-child(2n) .hl-ring { animation-delay: -2.4s; } .t2-library .hl-tile:nth-child(3n) .hl-ring { animation-delay: -3.7s; }
+.t2-library .hl-tile:is(:hover, :focus-visible) .hl-ring { transform: scale(1.13) rotate(-7deg); }
+@keyframes t2rise { from { translate: 0 6px; } to { translate: 0 -8px; } }
+.t2-library .hl-tile .hl-name { position: relative; z-index: 2; color: #fff; font: 900 5.4vw/.9 var(--head); white-space: nowrap; } .t2-library .hl-tile .hl-sub { position: relative; z-index: 2; max-width: 20rem; margin-top: 8px; padding: 0 8px; color: #fff !important; font-size: 1rem; font-weight: 500; line-height: 1.4; }
+
+/* The candles */
+.t2-library .hl-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: 0; padding: 40px 1.4vw 40px; background: repeating-linear-gradient(#0000 0 78px, #46337f66 78px 79px), linear-gradient(#0d081800, #1c0f45 60%, #0d0818); }
+.t2-library .hl-grid .hl-tile { --m: 11.4vw; } .t2-library .hl-grid .hl-tile::before { content: ""; position: absolute; top: 9vw; bottom: 84px; left: calc(50% - 3px); width: 6px; background: #9466ff; }
+.t2-library .hl-grid .hl-name { display: grid; place-items: center; width: 8.4vw; height: var(--h); margin-top: -2.6vw; padding: 2.4vw 0 0; box-shadow: inset -1.5vw 0 0 #5a2fc4, 0 0 50px #7a4be880; background: #9466ff; font-size: 5.2vw; writing-mode: vertical-rl; rotate: 180deg; padding: 0 0 2.4vw; box-shadow: inset 1.3vw 0 0 #6a3bd6, 0 0 50px #7a4be880; } .t2-library .hl-grid .hl-ring { z-index: 3; }
+.t2-library .hl-grid .hl-tile:nth-child(3n+2) .hl-name { background: #fff; color: #0d0818; box-shadow: inset 1.3vw 0 0 #c4bce0, 0 0 50px #ffffff40; } .t2-library .hl-grid .hl-tile:nth-child(3n+2)::before { background: #fff; }
+.t2-library .hl-grid .hl-sub { min-height: 84px; margin-top: 3vw; font-size: .88rem; }
+.t2-library .hl-grid .hl-tile:nth-child(1) { --h: 22vw }
+.t2-library .hl-grid .hl-tile:nth-child(2) { --h: 15vw; padding-bottom: 3vw }
+.t2-library .hl-grid .hl-tile:nth-child(3) { --h: 20vw; padding-bottom: 5vw }
+.t2-library .hl-grid .hl-tile:nth-child(4) { --h: 25vw; padding-bottom: 5vw }
+.t2-library .hl-grid .hl-tile:nth-child(5) { --h: 17vw; padding-bottom: 11vw }
+.t2-library .hl-grid .hl-tile:nth-child(6) { --h: 16vw; padding-bottom: 15vw }
+.t2-library .hl-grid .hl-tile:nth-child(7) { --h: 29vw; padding-bottom: 9vw }
+.t2-library .hl-grid .hl-tile:nth-child(n)::before { bottom: auto; height: calc(var(--h) + 1.9vw); }
+
+@media (max-width: 799px) {
+  .t2-library .hl-grid .hl-sub { font-size: .94rem; }
+  .t2-library .hl-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 30px 0 30px 12px; } .t2-library .hl-grid .hl-tile:nth-child(n) { --m: 30vw; display: grid; grid-template-columns: 24vw minmax(0, 1fr); align-items: center; padding: 0; text-align: left; } .t2-library .hl-grid .hl-tile:nth-child(n)::before { top: 12vw; bottom: auto; left: 0; width: 97vw; height: 5px; }
+  .t2-library .hl-grid .hl-name { place-items: center start; width: 64vw; height: 24vw; margin: 0; padding: 0 0 0 9vw; writing-mode: horizontal-tb; rotate: none; font-size: 14vw; box-shadow: inset 0 -2.6vw 0 #6a3bd6; } .t2-library .hl-grid .hl-tile:nth-child(3n+2) .hl-name { width: 54vw; box-shadow: inset 0 -2.6vw 0 #c4bce0; } .t2-library .hl-grid .hl-tile:last-child .hl-name { width: 70vw; font-size: 13vw; } .t2-library .hl-grid .hl-sub { grid-column: 2; min-height: 0; margin-top: 6px; padding: 0 12px 0 9vw; }
+}
+@media (prefers-reduced-motion: reduce) { .t2-library .hl-ring { animation: none !important; } }

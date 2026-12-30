@@ -1,0 +1,16 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<p class="hl-lead">{{ .Description }}</p>
+<div class="t2-log">
+  {{ range .RegularPages.ByDate.Reverse }}
+  {{/* The big number is read from the recap's own Result line. */}}
+  {{ $r := index (findRE `(?m)^\*\*Result:\*\*.*$` .RawContent 1) 0 | default "" }}{{ $pts := index (findRE `[+-]\d+(\.\d+)? points` $r 1) 0 | default "" }}
+  <a href="{{ .RelPermalink }}">
+    {{ with .Resources.GetMatch "*featured*" }}<img class="nozoom" src="{{ (.Resize "1600x q92").RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" alt="">{{ end }}
+    <span class="when"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Monday, January 2" }}</time></span>
+    {{ with $pts }}<b class="pts">{{ replace . " points" "" }}<small>points</small></b>{{ else }}<b class="pts">{{ $.Date.Format "Jan 2" }}</b>{{ end }}
+    <span class="sum">{{ .Summary | plainify | default .Description }}</span>
+  </a>
+  {{ end }}
+</div>
+{{ end }}

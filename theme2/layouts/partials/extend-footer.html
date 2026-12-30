@@ -1,0 +1,10 @@
+{{ partial "newsletter.html" . }}
+{{/* Every social, big, on every page. Links come from config/_default/languages.en.toml. */}}
+<nav class="t2-social" aria-label="Follow Martin Trades">
+  <h2>Follow me <span>@pathof100x</span></h2>
+  <div>
+  {{ range site.Params.Author.links }}{{ range $name, $url := . }}
+    <a href="{{ $url }}" target="_blank" rel="me noopener noreferrer">{{ partial "icon.html" $name }}<b>{{ index (dict "x-twitter" "X" "tiktok" "TikTok" "youtube" "YouTube") $name | default (title $name) }}</b></a>
+  {{ end }}{{ end }}
+  </div>
+</nav>

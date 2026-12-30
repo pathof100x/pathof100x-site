@@ -1,0 +1,6 @@
+defaultAppearance = "dark"
+autoSwitchAppearance = false
+
+[footer]
+showAppearanceSwitcher = false
+showThemeAttribution = true

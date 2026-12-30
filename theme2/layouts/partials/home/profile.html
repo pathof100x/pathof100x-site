@@ -1,0 +1,21 @@
+{{/* The words come from content/_index.md: everything before the buttons goes in the opening, the rest goes below. */}}
+{{ $parts := split .Content `<div class="home-cta` }}
+{{ $rest := split (index $parts 1) "</div>" }}
+<section class="t2-hero">
+  <canvas class="t2-city" role="img" aria-label="A night city where every tower is a candlestick"></canvas>
+  <div class="t2-say">
+    <div class="t2-who">
+      {{ with resources.Get site.Params.Author.image }}<img class="nozoom" src="{{ (.Fill "288x288 q95").RelPermalink }}" width="72" height="72" alt="{{ site.Params.Author.name }}">{{ end }}
+      <div><h1>{{ site.Params.Author.name }}</h1><div class="t2-icons">{{ partial "author-links.html" . }}</div></div>
+    </div>
+    {{ index $parts 0 | safeHTML }}
+    {{ printf `<div class="home-cta%s</div>` (index $rest 0) | safeHTML }}
+  </div>
+  <p class="t2-tip">Tap the city to flip the market</p>
+</section>
+{{ with site.GetPage "/confluence-library" }}
+<nav class="t2-topics" aria-label="Study topics">
+  {{ range .Pages.ByWeight }}<a href="{{ .RelPermalink }}">{{ with resources.Get (printf "highlight-icons/%s.svg" .File.ContentBaseName) }}{{ .Content | safeHTML }}{{ end }}{{ .Title }}</a>{{ end }}
+</nav>
+{{ end }}
+<div class="t2-wrap t2-rest">{{ delimit (after 1 $rest) "</div>" | safeHTML }}</div>

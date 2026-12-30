@@ -1,0 +1,18 @@
+{{/* The opening picture: a practice chart of the model (sweep, gap, entry, target). Each candle is open, high, low, close in chart units. */}}
+{{ $c := slice
+  (slice 390 415 372 402) (slice 402 428 392 398) (slice 398 404 352 360) (slice 360 382 345 374) (slice 374 380 318 326)
+  (slice 326 340 270 284) (slice 284 322 262 312) (slice 312 346 300 336) (slice 336 342 288 296) (slice 296 304 240 252)
+  (slice 252 262 176 238) (slice 238 292 230 284) (slice 284 410 280 400) (slice 400 440 348 432) (slice 432 458 420 446) (slice 446 452 388 396)
+  (slice 396 402 322 344) (slice 344 412 336 404) (slice 404 478 398 466) (slice 466 486 446 456) (slice 456 548 450 536) }}
+<figure class="t2-chart">
+<svg viewBox="0 0 1100 640" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Practice chart: price runs the stops under the low, leaves a gap on the way up, comes back to the gap for the entry, then reaches the target.">
+  <g class="grid">{{ range seq 0 7 }}<path d="M0 {{ add 40 (mul . 80) }}H1100"/>{{ end }}</g>
+  <path class="lvl" d="M250 378H640"/><path class="lvl tgt" d="M620 112H1100"/>
+  <rect class="gap" x="624" y="292" width="476" height="56"/>
+  {{ range $i, $k := $c }}{{ $x := add 34 (mul $i 50) }}{{ $o := index $k 0 }}{{ $cl := index $k 3 }}{{ $up := gt $cl $o }}{{ $t := cond $up $cl $o }}{{ $b := cond $up $o $cl }}
+  <g class="{{ cond $up "up" "dn" }}"><path d="M{{ $x }} {{ sub 640 (index $k 1) }}V{{ sub 640 (index $k 2) }}"/><rect x="{{ sub $x 16 }}" y="{{ sub 640 $t }}" width="32" height="{{ sub $t $b }}"/></g>{{ end }}
+  <circle cx="834" cy="318" r="30"/>
+  <g class="lab"><text x="534" y="506" text-anchor="middle">Stops get taken</text><text x="884" y="396" text-anchor="middle">Back to the gap, I'm in</text><text x="1080" y="78" text-anchor="end">Target</text></g>
+</svg>
+<figcaption>Practice chart, not a real trade</figcaption>
+</figure>
