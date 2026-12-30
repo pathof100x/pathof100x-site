@@ -1,0 +1,33 @@
+# Template Three (preview only). Run: hugo server -e template3 --port 1316
+# The live site builds with the "production" environment, so nothing here can reach it.
+publishDir = "public-template3"
+
+# template3/ is looked at first. Anything it doesn't have comes from the normal site.
+[module]
+  [[module.mounts]]
+    source = "template3/layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "template3/assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"

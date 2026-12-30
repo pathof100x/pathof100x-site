@@ -1,0 +1,4 @@
+{{ $css := resources.Get "css/template3.css" | resources.Fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- /* Mark the menu item of the page or section you are in */ -}}
+{{- if not .IsHome }}{{ $here := .RelPermalink }}{{ if .Section }}{{ $here = .FirstSection.RelPermalink }}{{ if .FirstSection.IsHome }}{{ $here = .RelPermalink }}{{ end }}{{ end }}
+<style>.main-menu nav a[href="{{ $here | safeCSS }}"]::after { transform: none; opacity: 1; }</style>{{ end -}}

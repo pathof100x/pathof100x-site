@@ -1,5 +1,6 @@
 # Hugo build output
 public/
+public-template3/
 resources/_gen/
 .hugo_build.lock
 
