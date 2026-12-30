@@ -1,0 +1,32 @@
+# The live site uses the Matrix template (template4/). To go back to the original look,
+# delete config/production and config/development.
+
+# template4/ is looked at first. Anything it doesn't have comes from the normal site.
+[module]
+  [[module.mounts]]
+    source = "template4/layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "template4/assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"

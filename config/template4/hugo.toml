@@ -1,0 +1,33 @@
+# The Matrix template (Template Four). Preview: hugo server -e template4 --port 1317
+# This is also the live look: config/production uses the same files.
+publishDir = "public-template4"
+
+# template4/ is looked at first. Anything it doesn't have comes from the normal site.
+[module]
+  [[module.mounts]]
+    source = "template4/layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "template4/assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"

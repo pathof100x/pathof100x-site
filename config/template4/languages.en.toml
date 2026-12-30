@@ -1,0 +1,4 @@
+# The Matrix template has its own profile picture.
+# The key is quoted on purpose, to match config/_default/languages.en.toml.
+["params.author"]
+image = "avatar-night.jpg"
